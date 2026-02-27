@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>go websocket chat</title>
+</head>
+<body>
+    <div id="chat" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc;"></div>
+    <input type="text" name="" id="msg" placeholder="Type a message" autofocus />
+    <button onclick="send()">Send</button>
+    <script>
+        var ws = new WebSocket("ws://"+window.location.host+"/ws")
+        ws.onmessage= function(event){
+            var chat = document.getElementById("chat")
+            var message = document.createElement("div")
+            message.innerText = event.data;
+            chat.appendChild(message)
+            chat.scrollTop= chat.scrollHeight
+        }
+        function send(){
+            var input = document.getElementById("msg")
+            if (input.value){
+                ws.send(input.value)
+                input.value = ""
+            }
+        }
+    </script>
+</body>
+</html>

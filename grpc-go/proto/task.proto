@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package task;
+option go_package = "grpc-demo/pb";
+message CreateTaskRequest{
+    string title = 1;
+    string description = 2;
+}
+
+message CreateTaskResponse{
+    string id =1;
+    string title=2;
+    string description=3;
+}
+message ListTaskRequest{}
+message Task{
+    string id =1;
+    string title = 2;
+    string description = 3;
+}
+service TaskManager{
+    rpc CreateTask(CreateTaskRequest) returns(CreateTaskResponse);
+    rpc ListTasks(ListTaskRequest) returns(stream Task); 
+}
